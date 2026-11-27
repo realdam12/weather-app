@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from 'react'
+
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import WeatherCard from './components/WeatherCard'
 import { fetchCoordinates } from './api/geo'
 import { fetchWeatherByCoords } from './api/weather'
-import { getColorByWeatherId } from './api/byColor'
-
+import { getColorByWeatherId } from './api/bgColor'
 const CITIES = ['Seoul', 'Busan', 'Jeju City', 'Tokyo', 'New York']
 
 function App() {
@@ -23,76 +23,63 @@ function App() {
       setLoading(true)
       setErr('')
 
+
       const { lat, lon, name: cityName } = await fetchCoordinates(q)
+
       const data = await fetchWeatherByCoords(lat, lon)
 
-      setWeather({ ...data, cityName })
+      setWeather({...data, cityName})
       setCity('')
-      inputRef.current?.focus()
 
     } catch (error) {
       console.error(error.message)
-      setErr('날씨 정보를 불러올 수 없어요. 도시 이름을 확인하고 다시 검색해 보세요.')
-
+      setErr('도시를 찾을 수 없어요. 영어 이름으로도 검색해 보세요')
     } finally {
       setLoading(false)
     }
   }
 
+
+
   useEffect(() => {
     searchCity('seoul')
+
   }, [])
-
   const handleSearch = () => searchCity(city)
-
   const onChangeInput = (e) => setCity(e.target.value)
-
   const onKeyup = (e) => {
-    if (e.key === 'Enter' && !loading) {
-      handleSearch()
-    }
+    if (e.key == 'Enter') handleSearch()
   }
+
 
   const bg = weather?.weather?.[0]?.id
     ? getColorByWeatherId(weather.weather[0].id)
     : 'linear-gradient(135deg, #98b8ff 0%, #60a5fa 100%)'
 
+
   return (
     <section style={{ background: bg }}>
-      <div className="app">
-        <h1>오늘의 날씨</h1>
-
+      <div className='app'>
+        <h1>☁️오늘의 날씨</h1>
         <div className="input-wrap">
-          <input
-            type="text"
+          <input type="text"
             ref={inputRef}
             value={city}
             onKeyUp={onKeyup}
             onChange={onChangeInput}
-            placeholder="도시 이름을 입력하세요"
-          />
-
+            placeholder='도시 이름을 입력하세요' />
           <button onClick={handleSearch} disabled={loading}>
-            {loading ? '검색 중...' : '검색'}
+            {loading ? '검색중...' : '검색'}
           </button>
         </div>
-
         <div className="chips">
           {CITIES.map((name) => (
-            <button
-              key={name}
-              onClick={() => searchCity(name)}
-              disabled={loading}
-            >
-              {name}
-            </button>
+            <button key={name} onClick={()=>searchCity(name)}>{name}</button>
           ))}
         </div>
-
-        {err && <p className="error">{err}</p>}
-        {loading && <p className="info">불러오는 중...</p>}
-
-        <WeatherCard weather={weather} />
+        {err && <p className='error'>{err}</p>}
+        {loading && <p className='info'>불러오는 중...</p> }
+        <WeatherCard  weather={weather}/>
       </div>
     </section>
   )

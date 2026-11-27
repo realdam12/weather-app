@@ -1,11 +1,26 @@
+// import img1 from '../assets/1.png'//맑음
 
+// const bgImage = (img) => `url(${img}) center/cover no-repeat`
 
-export const getColorByWeatherId = (weatherId) => {
+// export const getColorByWeatherId = (weatherId) => {
+//     if (weatherId == 800)
+//         return bgImage(img1)
+//     const group = Math.floor(weatherId / 100)
 
-    if (weatherId == 800)
+//     switch (group) {
+//         case 2:return bgImage(img7)
+//         case 3:return bgImage(img7)
+//         case 4:return bgImage(img7)
+//         default :return bgImage()
+//     }
+// }
+
+export const getColorByWeatherId=(weatherId)=>{
+
+    if(weatherId==800)
         return 'linear-gradient(135deg, #4FACFE 0%, #FFD86F 100%)'
 
-    const group = Math.floor(weatherId / 100)
+    const group = Math.floor(weatherId/100)
 
     switch (group) {
         case 2: // 뇌우: 먹구름 → 번개 보라
